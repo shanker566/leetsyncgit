@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeetCode to GitHub Sync — Settings</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --card-bg: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #656d76;
+      --primary: #1f883d;
+      --primary-hover: #1a7f37;
+      --secondary-bg: #f6f8fa;
+      --secondary-hover: #eef1f4;
+      --success-bg: #dafbe1;
+      --success-text: #116329;
+      --success-border: #82e596;
+      --error-bg: #ffebe9;
+      --error-text: #a40e26;
+      --error-border: #ff8182;
+      --info-bg: #ddf4ff;
+      --info-text: #0969da;
+      --info-border: #80ccff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card-bg: #161b22;
+        --border: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --primary: #238636;
+        --primary-hover: #2ea043;
+        --secondary-bg: #21262d;
+        --secondary-hover: #30363d;
+        --success-bg: rgba(46, 160, 67, 0.15);
+        --success-text: #3fb950;
+        --success-border: rgba(46, 160, 67, 0.4);
+        --error-bg: rgba(248, 81, 73, 0.15);
+        --error-text: #ff7b72;
+        --error-border: rgba(248, 81, 73, 0.4);
+        --info-bg: rgba(56, 139, 253, 0.15);
+        --info-text: #58a6ff;
+        --info-border: rgba(56, 139, 253, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: #0969da;
+      box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.2);
+    }
+
+    .token-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .token-row input {
+      flex: 1;
+    }
+
+    .hint {
+      margin-top: 5px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--secondary-bg);
+      color: var(--text);
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--secondary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    button.primary {
+      background: var(--primary);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .status {
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      border: 1px solid transparent;
+      display: none;
+      word-break: break-word;
+    }
+
+    .status.visible {
+      display: block;
+    }
+
+    .status.success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+    }
+
+    .status.error {
+      background: var(--error-bg);
+      color: var(--error-text);
+      border-color: var(--error-border);
+    }
+
+    .status.info {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-color: var(--info-border);
+    }
+
+    .footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>LeetCode to GitHub Sync</h1>
+      <p class="subtitle">Automatically push accepted LeetCode submissions to your GitHub repository.</p>
+
+      <form id="settings-form" autocomplete="off">
+        <div class="field">
+          <label for="username">GitHub Username</label>
+          <input id="username" type="text" placeholder="octocat" spellcheck="false" required>
+        </div>
+
+        <div class="field">
+          <label for="repo">Repository Name</label>
+          <input id="repo" type="text" placeholder="leetcode-solutions" spellcheck="false" required>
+          <div class="hint">Repository name only (without username or URL). Initialize it with at least one commit first.</div>
+        </div>
+
+        <div class="field">
+          <label for="branch">Branch</label>
+          <input id="branch" type="text" placeholder="main" spellcheck="false" required>
+        </div>
+
+        <div class="field">
+          <label for="token">GitHub Personal Access Token</label>
+          <div class="token-row">
+            <input id="token" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false" required>
+            <button id="toggle-token-btn" type="button" aria-label="Show or hide token">Show</button>
+          </div>
+          <div class="hint">Use a fine-grained token limited to this repository with <strong>Contents: Read and write</strong>. Stored only in <code>chrome.storage.local</code>.</div>
+        </div>
+
+        <div class="actions">
+          <button id="save-btn" type="submit" class="primary">Save settings</button>
+          <button id="test-btn" type="button">Test connection</button>
+        </div>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <div class="footer">
+        <span id="synced-count">Synced submissions: 0</span>
+        <span>Commit format: <code>Add &lt;number&gt;. &lt;title&gt; (&lt;language&gt;)</code></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
