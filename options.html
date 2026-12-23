@@ -222,14 +222,9 @@
 
       <form id="settings-form" autocomplete="off">
         <div class="field">
-          <label for="username">GitHub Username</label>
-          <input id="username" type="text" placeholder="octocat" spellcheck="false" required>
-        </div>
-
-        <div class="field">
-          <label for="repo">Repository Name</label>
-          <input id="repo" type="text" placeholder="leetcode-solutions" spellcheck="false" required>
-          <div class="hint">Repository name only (without username or URL). Initialize it with at least one commit first.</div>
+          <label for="repo-link">Repository Link</label>
+          <input id="repo-link" type="text" placeholder="https://github.com/username/repo-name" spellcheck="false" required>
+          <div class="hint">Example: <code>https://github.com/username/repo-name</code> or <code>git@github.com:username/repo-name.git</code>. Initialize it with at least one commit first.</div>
         </div>
 
         <div class="field">

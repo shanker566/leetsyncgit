@@ -5,8 +5,7 @@
   const STORAGE_PUSHED_KEY = "pushedSubmissionIds";
 
   const form = document.getElementById("settings-form");
-  const usernameInput = document.getElementById("username");
-  const repoInput = document.getElementById("repo");
+  const repoLinkInput = document.getElementById("repo-link");
   const branchInput = document.getElementById("branch");
   const tokenInput = document.getElementById("token");
   const toggleTokenBtn = document.getElementById("toggle-token-btn");
@@ -15,26 +14,38 @@
   const statusEl = document.getElementById("status");
   const syncedCountEl = document.getElementById("synced-count");
 
+  function parseRepoLink(link) {
+    const match = link.trim().match(
+      /^(?:https?:\/\/(?:www\.)?github\.com\/|git@github\.com:)([\w-]+)\/([\w.-]+?)(?:\.git)?\/?$/i
+    );
+    return match ? { owner: match[1], repo: match[2] } : null;
+  }
+
   function showStatus(kind, message) {
     statusEl.className = `status visible ${kind}`;
     statusEl.textContent = message;
   }
 
   function readFormValues() {
-    return {
-      username: usernameInput.value.trim(),
-      repo: repoInput.value.trim(),
-      branch: branchInput.value.trim() || "main",
-      token: tokenInput.value.trim(),
-    };
-  }
+    const parsed = parseRepoLink(repoLinkInput.value);
+    if (!parsed) {
+      return { error: "Invalid GitHub repository link" };
+    }
 
-  function validateValues(values) {
-    if (!values.username) return "Please enter your GitHub username.";
-    if (!values.repo) return "Please enter your repository name.";
-    if (!values.branch) return "Please enter a branch name.";
-    if (!values.token) return "Please enter your GitHub personal access token.";
-    return null;
+    const branch = branchInput.value.trim() || "main";
+    const token = tokenInput.value.trim();
+
+    if (!branch) return { error: "Please enter a branch name." };
+    if (!token) return { error: "Please enter your GitHub personal access token." };
+
+    return {
+      values: {
+        username: parsed.owner,
+        repo: parsed.repo,
+        branch,
+        token,
+      },
+    };
   }
 
   function loadSettings() {
@@ -45,8 +56,8 @@
       }
 
       const cfg = items[STORAGE_CONFIG_KEY] || {};
-      usernameInput.value = cfg.username || "";
-      repoInput.value = cfg.repo || "";
+      repoLinkInput.value =
+        cfg.username && cfg.repo ? `https://github.com/${cfg.username}/${cfg.repo}` : "";
       branchInput.value = cfg.branch || "main";
       tokenInput.value = cfg.token || "";
 
@@ -57,13 +68,13 @@
 
   function saveSettings(event) {
     event.preventDefault();
-    const values = readFormValues();
-    const validationError = validateValues(values);
-    if (validationError) {
-      showStatus("error", validationError);
+    const result = readFormValues();
+    if (result.error) {
+      showStatus("error", result.error);
       return;
     }
 
+    const { values } = result;
     saveBtn.disabled = true;
     chrome.storage.local.set({ [STORAGE_CONFIG_KEY]: values }, () => {
       saveBtn.disabled = false;
@@ -77,10 +88,9 @@
   }
 
   function testConnection() {
-    const values = readFormValues();
-    const validationError = validateValues(values);
-    if (validationError) {
-      showStatus("error", validationError);
+    const result = readFormValues();
+    if (result.error) {
+      showStatus("error", result.error);
       return;
     }
 
@@ -88,7 +98,7 @@
     showStatus("info", "Testing connection to GitHub...");
 
     chrome.runtime.sendMessage(
-      { type: "TEST_CONNECTION", config: values },
+      { type: "TEST_CONNECTION", config: result.values },
       (response) => {
         testBtn.disabled = false;
         if (chrome.runtime.lastError) {
